@@ -11,21 +11,22 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='13' width='26' height='16' rx='3' fill='%23d42a47'/%3E%3Crect x='7' y='6' width='7' height='9' rx='2.5' fill='%23d42a47'/%3E%3Crect x='18' y='6' width='7' height='9' rx='2.5' fill='%23d42a47'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#f2f6fc" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1424" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://my-portofolio.hetobias05.workers.dev/">
+  <link rel="canonical" href="https://ichigosky21.github.io/my-portfolio/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IchigoSky21">
   <meta property="og:title" content="IchigoSky21 — Portfolio">
   <meta property="og:description" content="Portfolio of IchigoSky21 (Emmanuel), a Software Engineering student building web apps and machine learning projects.">
-  <meta property="og:url" content="https://my-portofolio.hetobias05.workers.dev/">
-  <meta property="og:image" content="https://my-portofolio.hetobias05.workers.dev/og-image.png">
+  <meta property="og:url" content="https://ichigosky21.github.io/my-portfolio/">
+  <meta property="og:image" content="https://ichigosky21.github.io/my-portfolio/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IchigoSky21 portfolio: building software piece by piece, next to a grid of colorful bricks">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IchigoSky21 — Portfolio">
   <meta name="twitter:description" content="Portfolio of IchigoSky21 (Emmanuel), a Software Engineering student building web apps and machine learning projects.">
-  <meta name="twitter:image" content="https://my-portofolio.hetobias05.workers.dev/og-image.png">
+  <meta name="twitter:image" content="https://ichigosky21.github.io/my-portfolio/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Haposan Emmanuel Tobias","alternateName":"IchigoSky21","jobTitle":"Software Engineering Student","url":"https://ichigosky21.github.io/my-portfolio/","alumniOf":{"@type":"CollegeOrUniversity","name":"Binus University"},"sameAs":["https://github.com/IchigoSky21","https://www.linkedin.com/in/haposan-emmanuel-tobias-903b77325"]}</script>
 
 
   <style>
@@ -582,6 +583,29 @@
     .timeline-item h3{font-size:1.5rem;margin-bottom:7px}
     .timeline-item p{margin:0;color:var(--muted)}
 
+    /* ---------- Certifications ---------- */
+
+    .certs{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:18px;
+    }
+
+    .cert{
+      display:grid;
+      gap:10px;
+      align-content:start;
+      padding:20px;
+      background:var(--surface);
+      border:2px solid var(--fg);
+      border-radius:12px;
+      box-shadow:0 5px 0 var(--shadow);
+    }
+
+    .cert-issuer{color:var(--blue)}
+    .cert h3{font-size:1.4rem}
+    .cert p{margin:0;color:var(--muted)}
+
     /* ---------- Skills ---------- */
 
     .skills{
@@ -817,6 +841,7 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -825,7 +850,7 @@
     </div>
 
     <div class="progress" aria-hidden="true">
-      <i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+      <i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
   </div>
 </header>
@@ -1190,7 +1215,82 @@
         </div>
       </article>
 
+      <article class="timeline-item">
+        <div class="timeline-date mono">Team projects</div>
+        <div>
+          <h3>Machine Learning, CV &amp; NLP Teamwork</h3>
+          <p>
+            Worked in student teams on MindScan (NLP), Pothole Detection (computer vision), and Fraud Detection (machine learning), using classical pipelines such as TF-IDF with Logistic Regression, HOG/LBP with SVM, and Random Forest. The fraud detection model ships as a Streamlit app.
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-date mono">Research</div>
+        <div>
+          <h3>Household Electricity Forecasting Paper</h3>
+          <p>
+            Academic research on forecasting household electricity consumption and optimizing costs for Indonesian households, using XGBoost and Linear Programming.
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-date mono">Coursework</div>
+        <div>
+          <h3>Software Process Improvement Review</h3>
+          <p>
+            Group review of the Binusmaya learning management system for a Software Engineering course, using the CMM and PDCA frameworks to assess and improve its processes.
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-date mono">Self-directed</div>
+        <div>
+          <h3>Independent Web Development</h3>
+          <p>
+            Designed, built, and deployed web apps and PWAs on my own, including GIFTo, Citation Generator, TokoKita, and Birthday Card Generator, using vanilla JavaScript, public APIs, and free-tier hosting.
+          </p>
+        </div>
+      </article>
+
       <!-- Add experience: copy the <article class="timeline-item"> block above, then change the date, role, and description. -->
+
+    </div>
+  </section>
+
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-number">5</span>
+        <h2>Certifications</h2>
+      </div>
+
+      <p class="lead">
+        Certifications I have completed so far. More will be added as I keep learning.
+      </p>
+    </div>
+
+    <div class="certs">
+
+      <article class="cert">
+        <div class="cert-issuer mono">freeCodeCamp</div>
+        <h3>Foundational C# with Microsoft</h3>
+        <p>Passed the certification exam with a score of 79/80 (98.8%).</p>
+
+        <ul class="tags">
+          <li>C#</li>
+          <li>Exam 79/80</li>
+        </ul>
+
+        <!-- Add proof of this certificate: put the verification link inside this block:
+             <div class="project-actions"><a class="small-btn primary" href="VERIFICATION_URL" target="_blank" rel="noopener">Verify ↗</a></div> -->
+      </article>
+
+      <!-- Add a certification: copy the <article class="cert"> block above, then change the issuer, title, and description. -->
 
     </div>
   </section>
@@ -1200,7 +1300,7 @@
   <section id="skills">
     <div class="section-head">
       <div class="section-title">
-        <span class="section-number">5</span>
+        <span class="section-number">6</span>
         <h2>Skills</h2>
       </div>
 
@@ -1263,7 +1363,7 @@
 
       <div>
         <div class="mono" style="color:var(--blue);margin-bottom:15px">
-          06 / Last piece
+          07 / Last piece
         </div>
 
         <h2>
@@ -1348,7 +1448,7 @@
 
   const targets = document.querySelectorAll(
     ".eyebrow,.hero h1,.hero-copy,.cta,.hero-card,.section-head,.filters," +
-    ".about > *,.project,.timeline-item,.skill-group,.contact > *"
+    ".about > *,.project,.timeline-item,.cert,.skill-group,.contact > *"
   );
 
   if(!reduce && "IntersectionObserver" in window){
