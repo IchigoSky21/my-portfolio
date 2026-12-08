@@ -57,4 +57,4 @@ The portfolio also lists MindScan (NLP), Pothole Detection (computer vision), an
 
 - GitHub: [@IchigoSky21](https://github.com/IchigoSky21)
 - LinkedIn: [Haposan Emmanuel Tobias](https://www.linkedin.com/in/haposan-emmanuel-tobias-903b77325)
-- Email: see the contact section on the [live site](https://ichigosky21.github.io/my-portfolio/#contact)
+- Email: [hetobias05@gmail.com]
