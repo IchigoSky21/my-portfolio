@@ -12,7 +12,7 @@ My personal portfolio as a Computer Science student at Binus University who like
 - **Light and dark themes:** follows the system setting by default, with a toggle that remembers your choice.
 - **Motion with one idea:** things are bricks, so they fall and click into place. The hero wall builds itself when the page opens, blocks settle onto their plate as they scroll into view, and buttons press down when tapped. Only blocks move, never text. Animations use only `transform` and `opacity`, and are turned off for visitors who prefer reduced motion.
 - **Small interaction touches:** a back-to-top brick appears after the hero, project cards tilt slightly under a mouse, the two hero buttons are pulled gently toward the cursor, and filtering projects slides the cards to their new places (browsers without View Transitions fall back to the drop-in animation). Tilt and magnetic effects run only with a mouse and are off for reduced motion.
-- **Project preview images:** a card can show a screenshot under its header (see Customize). The same image is shown larger in the pop-up. Cards without an image stay unchanged.
+- **Project preview images:** a card can show a screenshot under its header. The same image is shown larger in the pop-up. Cards without an image stay unchanged.
 - **Tap the hero bricks:** each brick in the wall changes colour when you click or tap it.
 - **Project filter:** switch between All, Web, ML / AI, and Research. The wall re-lays itself for the projects that remain.
 - **Section tracking:** the navigation highlights the current section and a row of seven small bricks fills as you scroll, each in the colour of its section.
