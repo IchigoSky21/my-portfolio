@@ -19,7 +19,6 @@ My personal portfolio as a Computer Science student at Binus University who like
 - **Responsive:** designed for phones first and scales up to wide desktop screens.
 - **Accessible basics:** semantic landmarks, visible keyboard focus, labelled controls, and no horizontal scrolling on small screens.
 - **Link preview and favicon:** sharing the link on WhatsApp, LinkedIn, or X shows a title, description, and preview image.
-- **Fast:** one HTML file of about 65 KB (16 KB compressed), no JavaScript libraries, and self-hosted fonts with no third-party requests. Lighthouse scores 100 for Performance, Accessibility, Best Practices, and SEO on a local test, on both mobile and desktop settings.
 
 ## Sections
 
