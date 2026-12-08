@@ -1094,22 +1094,16 @@
       .to-top::after{background:color-mix(in srgb,var(--c) 88%,#fff)}
     }
 
-    .toast{
-      position:fixed;left:50%;
-      bottom:max(22px,env(safe-area-inset-bottom));
-      translate:-50% 20px;
-      z-index:30;
-      padding:10px 16px;
-      border-radius:6px;
-      background:var(--green);color:var(--on-green);
-      font:600 .92rem/1.2 var(--display);
-      box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.28),0 4px 0 var(--shadow);
-      opacity:0;visibility:hidden;pointer-events:none;
-      transition:opacity .2s ease,translate .25s ease,visibility 0s .25s;
+    .shot{
+      margin:0 0 16px;
+      aspect-ratio:2/1;
+      overflow:hidden;
+      border-radius:5px;
+      background:var(--surface-2);
+      box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--edge);
     }
-    .toast.on{opacity:1;visibility:visible;translate:-50% 0;transition-delay:0s}
-
-    .channel-end{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px}
+    .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+    .dlg-body .shot{margin:0 0 18px}
 
     .project.has-detail{cursor:pointer}
 
@@ -1148,10 +1142,6 @@
     .dlg-body ul{margin:8px 0 0;padding-left:20px}
     .dlg-body .tags{margin-top:22px;padding:0}
     html.lock{overflow:hidden}
-
-    @media (max-width:700px){
-      .channel-end{justify-content:flex-start}
-    }
 
     @media (hover:hover) and (pointer:fine){
       .project.tilt-ready{transition:transform .38s cubic-bezier(.2,.7,.2,1)}
@@ -1340,6 +1330,11 @@
 
     <div class="projects" id="projectGrid">
 
+      <!-- PROJECT PREVIEW IMAGE (optional)
+           Put a screenshot in images/ (WebP, 1000x500, under ~100 KB) and add this right after the
+           <div class="project-top"> block of the card:
+           <figure class="shot"><img src="images/NAME.webp" alt="Screenshot of NAME" width="1000" height="500" loading="lazy" decoding="async"></figure> -->
+
       <!-- PROJECT DETAILS (optional)
            Each card has an empty <div class="detail" hidden></div>. Fill it and a "Details" button
            appears on that card; clicking the card opens it in a pop-up. Leave it empty and nothing shows.
@@ -1387,6 +1382,8 @@
           <span>02</span>
         </div>
 
+        <figure class="shot"><img src="images/citation.webp" alt="Screenshot of Citation Generator" width="1000" height="500" loading="lazy" decoding="async"></figure>
+
         <h3>Citation Generator</h3>
 
         <p>
@@ -1411,6 +1408,8 @@
           <span class="project-kind">Web · Personal</span>
           <span>03</span>
         </div>
+
+        <figure class="shot"><img src="images/tokokita.webp" alt="Screenshot of TokoKita" width="1000" height="500" loading="lazy" decoding="async"></figure>
 
         <h3>TokoKita</h3>
 
@@ -1438,6 +1437,8 @@
           <span class="project-kind">Web · Personal</span>
           <span>04</span>
         </div>
+
+        <figure class="shot"><img src="images/birthday.webp" alt="Screenshot of Birthday Card Generator" width="1000" height="500" loading="lazy" decoding="async"></figure>
 
         <h3>Birthday Card Generator</h3>
 
@@ -1507,6 +1508,8 @@
           <span class="project-kind">Machine Learning · Team</span>
           <span>07</span>
         </div>
+
+        <figure class="shot"><img src="images/fraud.webp" alt="Screenshot of Fraud Detection" width="1000" height="500" loading="lazy" decoding="async"></figure>
 
         <h3>Fraud Detection</h3>
 
@@ -1748,10 +1751,7 @@
 
         <div class="channel">
           <span class="mono">Email</span>
-          <div class="channel-end">
-            <a href="mailto:hetobias05@gmail.com">hetobias05@gmail.com</a>
-            <button class="small-btn" type="button" data-copy="hetobias05@gmail.com" aria-label="Copy email address">Copy</button>
-          </div>
+          <a href="mailto:hetobias05@gmail.com">hetobias05@gmail.com</a>
         </div>
 
         <div class="channel">
@@ -1774,7 +1774,6 @@
 
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="dlg" id="detail" aria-labelledby="dTitle">
   <div class="dlg-top mono">
@@ -2059,47 +2058,6 @@
   }
 
 
-  /* ---------- Copy email ---------- */
-
-  const toast = document.getElementById("toast");
-  let toastTimer;
-
-  function showToast(message){
-    toast.textContent = message;
-    toast.classList.add("on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("on"); }, 1800);
-  }
-
-  function copyText(text){
-    function fallback(){
-      const box = document.createElement("textarea");
-      let ok = false;
-
-      box.value = text;
-      box.setAttribute("readonly", "");
-      box.style.cssText = "position:fixed;top:0;opacity:0";
-      document.body.appendChild(box);
-      box.select();
-
-      try{ ok = document.execCommand("copy"); }catch(e){}
-
-      box.remove();
-      showToast(ok ? "Email copied" : "Could not copy. Select it manually.");
-    }
-
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ showToast("Email copied"); }, fallback);
-    }else{
-      fallback();
-    }
-  }
-
-  document.querySelectorAll("[data-copy]").forEach(function(button){
-    button.addEventListener("click", function(){ copyText(button.dataset.copy); });
-  });
-
-
   /* ---------- Project details dialog (cards with an empty .detail are skipped) ---------- */
 
   const dlg = document.getElementById("detail");
@@ -2115,7 +2073,8 @@
       dlg.dataset.category = card.dataset.category;
       dKind.textContent = card.querySelector(".project-kind").textContent;
       dTitle.textContent = card.querySelector("h3").textContent;
-      dContent.innerHTML = card.querySelector(".detail").innerHTML;
+      const shot = card.querySelector(".shot");
+      dContent.innerHTML = (shot ? shot.outerHTML.replace(/ loading="lazy"/, "") : "") + card.querySelector(".detail").innerHTML;
 
       dTags.innerHTML = "";
       card.querySelectorAll(".tags li").forEach(function(li){ dTags.appendChild(li.cloneNode(true)); });
@@ -2130,7 +2089,7 @@
 
     projects.forEach(function(card){
       const detail = card.querySelector(".detail");
-      if(!detail || !detail.textContent.trim()) return;
+      if(!detail || !(detail.textContent.trim() || card.querySelector(".shot"))) return;
 
       let actions = card.querySelector(".project-actions");
 
