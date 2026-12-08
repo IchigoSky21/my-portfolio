@@ -13,7 +13,6 @@ My personal portfolio as a Computer Science student at Binus University who like
 - **Motion with one idea:** things are bricks, so they fall and click into place. The hero wall builds itself when the page opens, blocks settle onto their plate as they scroll into view, and buttons press down when tapped. Only blocks move, never text. Animations use only `transform` and `opacity`, and are turned off for visitors who prefer reduced motion.
 - **Small interaction touches:** a back-to-top brick appears after the hero, project cards tilt slightly under a mouse, the two hero buttons are pulled gently toward the cursor, and filtering projects slides the cards to their new places (browsers without View Transitions fall back to the drop-in animation). Tilt and magnetic effects run only with a mouse and are off for reduced motion.
 - **Project preview images:** a card can show a screenshot under its header (see Customize). The same image is shown larger in the pop-up. Cards without an image stay unchanged.
-- **Project details pop-up:** every project card has an empty `<div class="detail" hidden></div>`. Fill it and a "Details" button appears on that card; clicking the card or the button opens a pop-up with your text, the tags, and the links. Cards with an empty detail stay as they are.
 - **Tap the hero bricks:** each brick in the wall changes colour when you click or tap it.
 - **Project filter:** switch between All, Web, ML / AI, and Research. The wall re-lays itself for the projects that remain.
 - **Section tracking:** the navigation highlights the current section and a row of seven small bricks fills as you scroll, each in the colour of its section.
@@ -54,7 +53,8 @@ The portfolio also lists MindScan (NLP), Pothole Detection (computer vision), an
 - Self-hosted variable fonts: Fredoka, Figtree, and JetBrains Mono (SIL Open Font License)
 - Hosted on GitHub Pages
 
+## Contacts
 
 - GitHub: [@IchigoSky21](https://github.com/IchigoSky21)
 - LinkedIn: [Haposan Emmanuel Tobias](https://www.linkedin.com/in/haposan-emmanuel-tobias-903b77325)
-- Email: [hetobias05@gmail.com]
+- Email: [hetobias05@gmail.com](mailto:hetobias05@gmail.com)
