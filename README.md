@@ -2,7 +2,7 @@
 
 > Building software piece by piece.
 
-My personal portfolio as a Computer Science student at Binus University who builds web apps and machine learning projects. It is a single-page site with a brick-inspired visual theme, written in plain HTML, CSS, and JavaScript with no frameworks and no build step.
+My personal portfolio as a Computer Science student at Binus University who likes to build web apps and do some experiments. It is a single-page site with a brick-inspired visual theme, written in plain HTML, CSS, and JavaScript with no frameworks.
 
 **Live site:** https://ichigosky21.github.io/my-portfolio/ 
 
