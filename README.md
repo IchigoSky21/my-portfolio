@@ -2,7 +2,7 @@
 
 > Building software piece by piece.
 
-Personal portfolio of **Emmanuel (IchigoSky21)**, a Software Engineering student at Binus University who builds web apps and machine learning projects. It is a single-page site with a brick-inspired visual theme, written in plain HTML, CSS, and JavaScript with no frameworks and no build step.
+My personal portfolio as a Computer Science student at Binus University who builds web apps and machine learning projects. It is a single-page site with a brick-inspired visual theme, written in plain HTML, CSS, and JavaScript with no frameworks and no build step.
 
 **Live site:** https://ichigosky21.github.io/my-portfolio/ 
 
