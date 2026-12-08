@@ -430,7 +430,8 @@
         inset 0 2px 0 var(--hi),
         0 0 0 1.5px var(--line),
         0 5px 0 var(--shadow);
-      transition:transform .12s ease,box-shadow .12s ease;
+      translate:var(--mx,0px) var(--my,0px);
+      transition:transform .12s ease,box-shadow .12s ease,translate .25s ease-out;
     }
 
     .btn.primary{
@@ -1051,6 +1052,118 @@
     }
     .small-btn:active,.filter:active,.theme:active{transform:translateY(3px);box-shadow:0 0 0 1.5px var(--line),0 0 0 var(--shadow)}
 
+
+    /* ---------- Interaction extras ----------
+       Pointer effects only run with a mouse (see the media query) and never with reduced motion. */
+
+    .to-top{
+      --c:var(--yellow);--sh:7px;--sp:19px;--sx:7px;
+      position:fixed;
+      right:max(16px,env(safe-area-inset-right));
+      bottom:max(18px,env(safe-area-inset-bottom));
+      z-index:15;
+      width:52px;height:42px;
+      border:0;border-radius:6px;
+      background:var(--c);
+      color:var(--on-yellow);
+      font:700 1.25rem/1 var(--display);
+      cursor:pointer;
+      box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 var(--shadow);
+      opacity:0;visibility:hidden;
+      transform:translateY(22px);
+      transition:opacity .2s ease,transform .28s ease,visibility 0s .28s;
+    }
+    .to-top.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+    .to-top:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 0 var(--shadow)}
+    .to-top::before,.to-top::after{
+      content:"";position:absolute;
+      left:var(--sx);right:var(--sx);
+      top:calc(var(--sh) * -1 + 1px);height:var(--sh);
+      pointer-events:none;
+      -webkit-mask-position:50% 0;mask-position:50% 0;
+      -webkit-mask-size:var(--sp) 100%;mask-size:var(--sp) 100%;
+      -webkit-mask-repeat:space;mask-repeat:space;
+    }
+    .to-top::before{-webkit-mask-image:var(--m-body);mask-image:var(--m-body)}
+    .to-top::after{-webkit-mask-image:var(--m-top);mask-image:var(--m-top)}
+    @supports ((mask-image:none) or (-webkit-mask-image:none)){
+      .to-top::before,.to-top::after{background:var(--c)}
+    }
+    @supports (color:color-mix(in srgb,red,blue)){
+      .to-top::before{background:color-mix(in srgb,var(--c) 80%,#000)}
+      .to-top::after{background:color-mix(in srgb,var(--c) 88%,#fff)}
+    }
+
+    .toast{
+      position:fixed;left:50%;
+      bottom:max(22px,env(safe-area-inset-bottom));
+      translate:-50% 20px;
+      z-index:30;
+      padding:10px 16px;
+      border-radius:6px;
+      background:var(--green);color:var(--on-green);
+      font:600 .92rem/1.2 var(--display);
+      box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.28),0 4px 0 var(--shadow);
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .2s ease,translate .25s ease,visibility 0s .25s;
+    }
+    .toast.on{opacity:1;visibility:visible;translate:-50% 0;transition-delay:0s}
+
+    .channel-end{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px}
+
+    .project.has-detail{cursor:pointer}
+
+    .dlg{
+      --k:var(--blue);--ko:var(--on-blue);
+      width:min(640px,calc(100vw - 28px));
+      max-height:calc(100dvh - 28px);
+      padding:0;border:0;border-radius:8px;
+      overflow:auto;
+      background:var(--surface);color:var(--fg);
+      box-shadow:0 0 0 1.5px var(--line),0 8px 0 var(--shadow);
+    }
+    .dlg[data-category="ml"]{--k:var(--red);--ko:var(--on-red)}
+    .dlg[data-category="research"]{--k:var(--green);--ko:var(--on-green)}
+    .dlg::backdrop{background:rgba(8,14,34,.6)}
+    .dlg[open]{animation:settle .4s linear}
+    .dlg-top{
+      position:sticky;top:0;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:9px 12px 9px 23px;
+      background:var(--k);color:var(--ko);
+      box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.28);
+    }
+    .dlg-close{
+      width:34px;height:34px;border:0;border-radius:6px;
+      background:rgba(255,255,255,.22);color:inherit;
+      font-size:1rem;line-height:1;cursor:pointer;
+    }
+    .dlg-close:focus-visible{outline-color:var(--ko)}
+    .dlg-body{padding:22px 23px 26px}
+    .dlg-body h3{font-size:2rem}
+    .dlg-body .detail-text{margin-top:14px}
+    .dlg-body h4{margin:20px 0 6px;font-family:var(--display);font-size:1.05rem}
+    .dlg-body p,.dlg-body li{color:var(--muted);max-width:62ch}
+    .dlg-body p{margin:12px 0 0}
+    .dlg-body ul{margin:8px 0 0;padding-left:20px}
+    .dlg-body .tags{margin-top:22px;padding:0}
+    html.lock{overflow:hidden}
+
+    @media (max-width:700px){
+      .channel-end{justify-content:flex-start}
+    }
+
+    @media (hover:hover) and (pointer:fine){
+      .project.tilt-ready{transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+      .project.tilting{
+        transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+        transition-duration:.12s;transition-timing-function:linear;
+      }
+    }
+
+    ::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+    ::view-transition-old(root),::view-transition-new(root){animation:none}
+
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *{transition:none!important;animation:none!important}
@@ -1227,6 +1340,18 @@
 
     <div class="projects" id="projectGrid">
 
+      <!-- PROJECT DETAILS (optional)
+           Each card has an empty <div class="detail" hidden></div>. Fill it and a "Details" button
+           appears on that card; clicking the card opens it in a pop-up. Leave it empty and nothing shows.
+           Template:
+           <div class="detail" hidden>
+             <p>What it is, who it is for, and why you built it.</p>
+             <h4>Highlights</h4>
+             <ul><li>Feature or result</li><li>Feature or result</li></ul>
+             <h4>My role</h4>
+             <p>What you personally did.</p>
+           </div> -->
+
       <!-- Add a demo button inside the <div class="project-actions"> of a project:
            <a class="small-btn primary" href="URL-DEMO" target="_blank" rel="noopener">Live Demo ↗</a> -->
 
@@ -1252,6 +1377,7 @@
           <a class="small-btn primary" href="https://ai-gift-prediction.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
           <a class="small-btn" href="https://github.com/IchigoSky21/ai-gift-prediction" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1276,6 +1402,7 @@
           <a class="small-btn primary" href="https://generate-sitation-app.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
           <a class="small-btn" href="https://github.com/IchigoSky21/generate-sitation" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1302,6 +1429,7 @@
           <a class="small-btn primary" href="https://ichigosky21.github.io/UMKM-Ledger/" target="_blank" rel="noopener">Live Demo ↗</a>
           <a class="small-btn" href="https://github.com/IchigoSky21/umkm-Ledger" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1328,6 +1456,7 @@
           <a class="small-btn primary" href="https://ichigosky21.github.io/birthday-gift/" target="_blank" rel="noopener">Live Demo ↗</a>
           <a class="small-btn" href="https://github.com/IchigoSky21/birthday-gift" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1348,6 +1477,7 @@
           <li>TF-IDF</li>
           <li>Logistic Regression</li>
         </ul>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1368,6 +1498,7 @@
           <li>LBP</li>
           <li>SVM</li>
         </ul>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1392,6 +1523,7 @@
           <a class="small-btn primary" href="https://fraud-detection-app-oz629kbvyj8qzc7833krcn.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
           <a class="small-btn" href="https://github.com/IchigoSky21/fraud-detection-app" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+        <div class="detail" hidden></div>
       </article>
 
 
@@ -1412,6 +1544,7 @@
           <li>Linear Programming</li>
           <li>Research</li>
         </ul>
+        <div class="detail" hidden></div>
       </article>
 
     </div>
@@ -1615,7 +1748,10 @@
 
         <div class="channel">
           <span class="mono">Email</span>
-          <a href="mailto:hetobias05@gmail.com">hetobias05@gmail.com</a>
+          <div class="channel-end">
+            <a href="mailto:hetobias05@gmail.com">hetobias05@gmail.com</a>
+            <button class="small-btn" type="button" data-copy="hetobias05@gmail.com" aria-label="Copy email address">Copy</button>
+          </div>
         </div>
 
         <div class="channel">
@@ -1635,6 +1771,23 @@
   <span>© 2026 IchigoSky21</span>
   <span>Built piece by piece with HTML, CSS & JS.</span>
 </footer>
+
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="dlg" id="detail" aria-labelledby="dTitle">
+  <div class="dlg-top mono">
+    <span id="dKind"></span>
+    <button class="dlg-close" id="dClose" type="button" aria-label="Close details">✕</button>
+  </div>
+  <div class="dlg-body">
+    <h3 id="dTitle"></h3>
+    <div id="dContent"></div>
+    <ul class="tags" id="dTags"></ul>
+    <div class="project-actions" id="dActions"></div>
+  </div>
+</dialog>
 
 
 <script>
@@ -1722,25 +1875,41 @@
 
   layoutProjects();
 
-  filters.forEach(function(filter){
-    filter.addEventListener("click", function(){
-      const category = filter.dataset.filter;
+  function applyFilter(filter, withPop){
+    const category = filter.dataset.filter;
 
-      filters.forEach(function(item){
-        item.classList.toggle("active", item === filter);
-      });
+    filters.forEach(function(item){
+      item.classList.toggle("active", item === filter);
+    });
 
-      projects.forEach(function(project){
-        project.hidden = !(category === "all" || project.dataset.category === category);
-      });
+    projects.forEach(function(project){
+      project.hidden = !(category === "all" || project.dataset.category === category);
+    });
 
-      layoutProjects().forEach(function(project, i){
-        project.classList.remove("reveal", "show", "pop");
+    layoutProjects().forEach(function(project, i){
+      project.classList.remove("reveal", "show", "pop");
+
+      if(withPop){
         void project.offsetWidth;
         project.style.setProperty("--d", Math.min(i, 5) * 60 + "ms");
+        project.classList.add("pop");
+      }
+    });
+  }
 
-        if(!reduce) project.classList.add("pop");
-      });
+  filters.forEach(function(filter){
+    filter.addEventListener("click", function(){
+      /* Where supported, cards slide to their new places; elsewhere they drop in */
+      if(!reduce && document.startViewTransition){
+        projects.forEach(function(project, i){ project.style.viewTransitionName = "p" + i; });
+
+        document.startViewTransition(function(){ applyFilter(filter, false); })
+          .finished.finally(function(){
+            projects.forEach(function(project){ project.style.viewTransitionName = ""; });
+          });
+      }else{
+        applyFilter(filter, !reduce);
+      }
     });
   });
 
@@ -1872,6 +2041,207 @@
       requestAnimationFrame(onScroll);
     }
   },{passive:true});
+
+
+  /* ---------- Back to top: shown once the hero is out of view ---------- */
+
+  const toTopButton = document.getElementById("toTop");
+  const heroSection = document.getElementById("home");
+
+  if(toTopButton){
+    toTopButton.addEventListener("click", function(){ window.scrollTo(0, 0); });
+
+    if("IntersectionObserver" in window && heroSection){
+      new IntersectionObserver(function(entries){
+        toTopButton.classList.toggle("on", !entries[0].isIntersecting);
+      }).observe(heroSection);
+    }
+  }
+
+
+  /* ---------- Copy email ---------- */
+
+  const toast = document.getElementById("toast");
+  let toastTimer;
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("on"); }, 1800);
+  }
+
+  function copyText(text){
+    function fallback(){
+      const box = document.createElement("textarea");
+      let ok = false;
+
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.cssText = "position:fixed;top:0;opacity:0";
+      document.body.appendChild(box);
+      box.select();
+
+      try{ ok = document.execCommand("copy"); }catch(e){}
+
+      box.remove();
+      showToast(ok ? "Email copied" : "Could not copy. Select it manually.");
+    }
+
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ showToast("Email copied"); }, fallback);
+    }else{
+      fallback();
+    }
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function(button){
+    button.addEventListener("click", function(){ copyText(button.dataset.copy); });
+  });
+
+
+  /* ---------- Project details dialog (cards with an empty .detail are skipped) ---------- */
+
+  const dlg = document.getElementById("detail");
+
+  if(dlg && typeof dlg.showModal === "function"){
+    const dKind = document.getElementById("dKind");
+    const dTitle = document.getElementById("dTitle");
+    const dContent = document.getElementById("dContent");
+    const dTags = document.getElementById("dTags");
+    const dActions = document.getElementById("dActions");
+
+    function openDetail(card){
+      dlg.dataset.category = card.dataset.category;
+      dKind.textContent = card.querySelector(".project-kind").textContent;
+      dTitle.textContent = card.querySelector("h3").textContent;
+      dContent.innerHTML = card.querySelector(".detail").innerHTML;
+
+      dTags.innerHTML = "";
+      card.querySelectorAll(".tags li").forEach(function(li){ dTags.appendChild(li.cloneNode(true)); });
+
+      dActions.innerHTML = "";
+      card.querySelectorAll(".project-actions a").forEach(function(a){ dActions.appendChild(a.cloneNode(true)); });
+
+      dlg.scrollTop = 0;
+      root.classList.add("lock");
+      dlg.showModal();
+    }
+
+    projects.forEach(function(card){
+      const detail = card.querySelector(".detail");
+      if(!detail || !detail.textContent.trim()) return;
+
+      let actions = card.querySelector(".project-actions");
+
+      if(!actions){
+        actions = document.createElement("div");
+        actions.className = "project-actions";
+        card.appendChild(actions);
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "small-btn";
+      button.textContent = "Details";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.addEventListener("click", function(){ openDetail(card); });
+      actions.appendChild(button);
+
+      card.classList.add("has-detail");
+      card.addEventListener("click", function(e){
+        if(!e.target.closest("a,button")) openDetail(card);
+      });
+    });
+
+    document.getElementById("dClose").addEventListener("click", function(){ dlg.close(); });
+    dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function(){ root.classList.remove("lock"); });
+  }
+
+
+  /* ---------- Mouse-only effects: card tilt and magnetic buttons ---------- */
+
+  if(!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+
+    projects.forEach(function(card){
+      let frame = 0, px = 0, py = 0, resetTimer;
+
+      card.addEventListener("pointerenter", function(e){
+        if(e.pointerType !== "mouse") return;
+        clearTimeout(resetTimer);
+        card.classList.add("tilt-ready");
+      });
+
+      card.addEventListener("pointermove", function(e){
+        if(e.pointerType !== "mouse") return;
+        px = e.clientX;
+        py = e.clientY;
+        if(frame) return;
+
+        frame = requestAnimationFrame(function(){
+          frame = 0;
+          const r = card.getBoundingClientRect();
+          const x = (px - r.left) / r.width - .5;
+          const y = (py - r.top) / r.height - .5;
+
+          card.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+          card.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
+          card.classList.add("tilting");
+        });
+      });
+
+      card.addEventListener("pointerleave", function(){
+        cancelAnimationFrame(frame);
+        frame = 0;
+        card.classList.remove("tilting");
+        resetTimer = setTimeout(function(){ card.classList.remove("tilt-ready"); }, 450);
+      });
+    });
+
+    const magnets = Array.from(document.querySelectorAll(".btn")).map(function(el){
+      return {el:el, x:0, y:0};
+    });
+    let mx = 0, my = 0, pending = false;
+
+    function clamp(v, max){ return Math.max(-max, Math.min(max, v)); }
+
+    function pull(){
+      pending = false;
+
+      magnets.forEach(function(m){
+        const r = m.el.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > window.innerHeight) return;
+
+        const dx = mx - (r.left + r.width / 2 - m.x);
+        const dy = my - (r.top + r.height / 2 - m.y);
+        const near = Math.abs(dx) < r.width / 2 + 70 && Math.abs(dy) < r.height / 2 + 50;
+        const tx = near ? clamp(dx * .22, 9) : 0;
+        const ty = near ? clamp(dy * .22, 7) : 0;
+
+        if(tx !== m.x || ty !== m.y){
+          m.x = tx;
+          m.y = ty;
+          m.el.style.setProperty("--mx", tx.toFixed(1) + "px");
+          m.el.style.setProperty("--my", ty.toFixed(1) + "px");
+        }
+      });
+    }
+
+    document.addEventListener("pointermove", function(e){
+      if(e.pointerType !== "mouse") return;
+      mx = e.clientX;
+      my = e.clientY;
+      if(!pending){ pending = true; requestAnimationFrame(pull); }
+    },{passive:true});
+
+    root.addEventListener("mouseleave", function(){
+      mx = -9999;
+      my = -9999;
+      if(!pending){ pending = true; requestAnimationFrame(pull); }
+    });
+  }
+
 
 })();
 </script>
