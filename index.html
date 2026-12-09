@@ -660,6 +660,10 @@
 
     .filter{padding:7px 16px}
 
+    .projects{scroll-margin-top:120px}
+    .more{display:flex;justify-content:center;margin-top:34px}
+    .more-btn{padding:10px 24px;font-size:1rem}
+
     .filter.active{
       background:var(--fg);
       color:var(--bg);
@@ -1328,7 +1332,7 @@
       <button class="filter" data-filter="research">Research</button>
     </div>
 
-    <div class="projects" id="projectGrid">
+    <div class="projects" id="projectGrid" data-limit="6">
 
       <!-- PROJECT PREVIEW IMAGE (optional)
            Put a screenshot in images/ (WebP, 1000x500, under ~100 KB) and add this right after the
@@ -1538,6 +1542,10 @@
         <div class="detail" hidden><p>Research on household electricity consumption forecasting and cost optimization using XGBoost and Linear Programming.</p></div>
       </article>
 
+    </div>
+
+    <div class="more">
+      <button class="small-btn more-btn" id="moreProjects" type="button" aria-controls="projectGrid" aria-expanded="false" hidden></button>
     </div>
   </section>
 
@@ -1862,27 +1870,68 @@
 
   layoutProjects();
 
+  /* Only the first few cards show at first; a button reveals the rest (set data-limit on the grid) */
+  const grid = document.getElementById("projectGrid");
+  const moreButton = document.getElementById("moreProjects");
+  const LIMIT = parseInt(grid.dataset.limit, 10) || 6;
+  let category = "all";
+  let expanded = false;
+
+  function render(withPop){
+    const before = projects.filter(function(project){ return !project.hidden; });
+    const matching = projects.filter(function(project){
+      return category === "all" || project.dataset.category === category;
+    });
+
+    projects.forEach(function(project){
+      const index = matching.indexOf(project);
+      project.hidden = index === -1 || (!expanded && index >= LIMIT);
+    });
+
+    const extra = Math.max(0, matching.length - LIMIT);
+
+    if(extra){
+      moreButton.hidden = false;
+      moreButton.textContent = expanded ? "Show fewer projects" : "Show more projects (" + extra + ")";
+      moreButton.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }else{
+      moreButton.hidden = true;
+    }
+
+    layoutProjects().forEach(function(project, i){
+      const isNew = before.indexOf(project) === -1;
+      if(!isNew && !withPop) return;
+
+      project.classList.remove("reveal", "show", "pop");
+
+      if(withPop || isNew){
+        void project.offsetWidth;
+        project.style.setProperty("--d", Math.min(i, 5) * 60 + "ms");
+        if(!reduce) project.classList.add("pop");
+      }
+    });
+  }
+
   function applyFilter(filter, withPop){
-    const category = filter.dataset.filter;
+    category = filter.dataset.filter;
 
     filters.forEach(function(item){
       item.classList.toggle("active", item === filter);
     });
 
-    projects.forEach(function(project){
-      project.hidden = !(category === "all" || project.dataset.category === category);
-    });
-
-    layoutProjects().forEach(function(project, i){
-      project.classList.remove("reveal", "show", "pop");
-
-      if(withPop){
-        void project.offsetWidth;
-        project.style.setProperty("--d", Math.min(i, 5) * 60 + "ms");
-        project.classList.add("pop");
-      }
-    });
+    render(withPop);
   }
+
+  moreButton.addEventListener("click", function(){
+    expanded = !expanded;
+    render(false);
+
+    if(!expanded){
+      grid.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+    }
+  });
+
+  render(false);
 
   filters.forEach(function(filter){
     filter.addEventListener("click", function(){
