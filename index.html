@@ -796,7 +796,7 @@
 
     .certs{
       display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
       gap:22px 18px;
     }
 
@@ -824,7 +824,18 @@
       pointer-events:none;
     }
 
-    .cert-issuer{opacity:.8}
+    .cert-shot{
+      margin:0 0 4px;
+      aspect-ratio:10/7;
+      overflow:hidden;
+      border-radius:5px;
+      background:#fff;
+      box-shadow:0 0 0 1.5px rgba(27,21,0,.25),0 3px 0 rgba(0,0,0,.12);
+    }
+    .cert-shot img{display:block;width:100%;height:100%;object-fit:cover}
+    .cert-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;opacity:.8}
+    .cert .project-actions{margin-top:4px}
+
     .cert h3{font-size:1.4rem}
     .cert p{margin:0}
 
@@ -1639,20 +1650,55 @@
     <div class="certs">
 
       <article class="cert">
-        <div class="cert-issuer mono">freeCodeCamp</div>
-        <h3>Foundational C# with Microsoft</h3>
-        <p>Passed the certification exam with a score of 79/80 (98.8%).</p>
+        <figure class="cert-shot"><img src="images/certs/power-bi.webp" alt="Power BI for Beginners certificate" width="600" height="420" loading="lazy" decoding="async"></figure>
+        <div class="cert-meta mono"><span>Simplilearn SkillUp</span><time datetime="2026-12-05">Dec 2026</time></div>
+        <h3>Power BI for Beginners</h3>
 
         <ul class="tags">
-          <li>C#</li>
+          <li>Code 11123282</li>
+        </ul>
+      </article>
+
+      <article class="cert">
+        <figure class="cert-shot"><img src="images/certs/csharp.webp" alt="Foundational C# with Microsoft certificate" width="600" height="420" loading="lazy" decoding="async"></figure>
+        <div class="cert-meta mono"><span>freeCodeCamp</span><time datetime="2026-11-13">Nov 2026</time></div>
+        <h3>Foundational C# with Microsoft</h3>
+
+        <ul class="tags">
           <li>Exam 79/80</li>
         </ul>
 
-        <!-- Add proof of this certificate: put the verification link inside this block:
-             <div class="project-actions"><a class="small-btn primary" href="VERIFICATION_URL" target="_blank" rel="noopener">Verify ↗</a></div> -->
+        <div class="project-actions">
+          <a class="small-btn" href="https://www.freecodecamp.org/certification/ichigoskywolf/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener">Verify ↗</a>
+        </div>
       </article>
 
-      <!-- Add a certification: copy the <article class="cert"> block above, then change the issuer, title, and description. -->
+      <article class="cert">
+        <figure class="cert-shot"><img src="images/certs/elements-of-ai.webp" alt="Elements of AI certificate" width="600" height="420" loading="lazy" decoding="async"></figure>
+        <div class="cert-meta mono"><span>Univ. of Helsinki</span><time datetime="2026-09-21">Sep 2026</time></div>
+        <h3>Elements of AI</h3>
+
+        <ul class="tags">
+          <li>2 ECTS</li>
+        </ul>
+
+        <div class="project-actions">
+          <a class="small-btn" href="https://certificates.mooc.fi/validate/vwh02vu1nkn" target="_blank" rel="noopener">Verify ↗</a>
+        </div>
+      </article>
+
+      <article class="cert">
+        <figure class="cert-shot"><img src="images/certs/ai-900.webp" alt="Microsoft Azure AI Fundamentals training certificate" width="600" height="420" loading="lazy" decoding="async"></figure>
+        <div class="cert-meta mono"><span>Microsoft × BINUS</span><time datetime="2026-03-03">Mar 2026</time></div>
+        <h3>Azure AI Fundamentals (AI&#8209;900) Training</h3>
+
+        <ul class="tags">
+          <li>15 hours</li>
+        </ul>
+      </article>
+
+      <!-- Add a certification: copy one <article class="cert"> block above (newest first).
+           Thumbnail: images/certs/NAME.webp at 600x420. Keep only key facts in the tag. Add the project-actions block only for a public verify link. -->
 
     </div>
   </section>
